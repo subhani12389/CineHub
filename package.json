@@ -1,0 +1,28 @@
+{
+  "name": "cinehub-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CineHub — Production-Ready Cinema Industry Social, Recruitment & Production Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/api & npm run dev --workspace=apps/web",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=packages/types && npm run build --workspace=packages/shared && npm run build --workspace=apps/api && npm run build --workspace=apps/web",
+    "db:push": "npm run db:push --workspace=apps/api",
+    "db:seed": "npm run db:seed --workspace=apps/api",
+    "test": "npm run test --workspace=apps/api"
+  },
+  "keywords": [
+    "cinema",
+    "film",
+    "recruitment",
+    "social",
+    "production-planning"
+  ],
+  "author": "CineHub Engineering",
+  "license": "MIT"
+}
